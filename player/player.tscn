@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://byque4w54oowj"]
+
+[ext_resource type="PackedScene" uid="uid://cyo8jhjmd7yyo" path="res://assets/Models/GLB format/figurine-cube-detailed.glb" id="1_oul6g"]
+[ext_resource type="Script" uid="uid://fd3rfuptykst" path="res://player/player_script.gd" id="1_qjkh3"]
+[ext_resource type="Script" uid="uid://2f63dknlhkda" path="res://shared/state_machine.gd" id="2_g1dw6"]
+[ext_resource type="Script" uid="uid://boxf1wihk66d0" path="res://player/idle_state.gd" id="3_qjkh3"]
+[ext_resource type="Script" uid="uid://yqqefk2ubhjs" path="res://player/move_state.gd" id="4_yw30f"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g4v7s"]
+radius = 0.4
+height = 1.2
+
+[node name="Player" type="CharacterBody3D" unique_id=1142432707 groups=["player"]]
+script = ExtResource("1_qjkh3")
+
+[node name="model" parent="." unique_id=104756835 instance=ExtResource("1_oul6g")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1446499916]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("CapsuleShape3D_g4v7s")
+
+[node name="StateMachine" type="Node" parent="." unique_id=1870929980 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("2_g1dw6")
+initial_state = NodePath("IdleState")
+metadata/_custom_type_script = "uid://2f63dknlhkda"
+
+[node name="IdleState" type="Node" parent="StateMachine" unique_id=2028468702 node_paths=PackedStringArray("move_state")]
+script = ExtResource("3_qjkh3")
+move_state = NodePath("../MoveState")
+metadata/_custom_type_script = "uid://yi0s0rg0e7i7"
+
+[node name="MoveState" type="Node" parent="StateMachine" unique_id=1250566965 node_paths=PackedStringArray("idle_state")]
+script = ExtResource("4_yw30f")
+idle_state = NodePath("../IdleState")
+metadata/_custom_type_script = "uid://yi0s0rg0e7i7"

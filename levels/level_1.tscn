@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://dk0pwi3g46lvl"]
+
+[ext_resource type="Texture2D" uid="uid://55p35cwf0ov8" path="res://assets/Vector/texture_03.svg" id="1_vn7o3"]
+[ext_resource type="PackedScene" uid="uid://dmrhpymlxnfj7" path="res://assets/Models/GLB format/animal-dog.glb" id="2_kx6l7"]
+[ext_resource type="PackedScene" uid="uid://cepg77e75sq45" path="res://assets/Models/GLB format/crate-color.glb" id="3_n46q3"]
+[ext_resource type="PackedScene" uid="uid://ju53hosbho8g" path="res://assets/Models/GLB format/crate.glb" id="4_btoec"]
+[ext_resource type="Texture2D" uid="uid://iy3di0thsx3m" path="res://assets/Vector/texture_10.svg" id="5_n46q3"]
+[ext_resource type="PackedScene" uid="uid://dice7kvgmxce2" path="res://enemies/boss_1/boss_1.tscn" id="6_btoec"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_g4v7s"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yf5fn"]
+size = Vector3(20, 1, 20)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_57qmd"]
+albedo_texture = ExtResource("1_vn7o3")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
+material = SubResource("StandardMaterial3D_57qmd")
+size = Vector3(20, 1, 20)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g4v7s"]
+albedo_color = Color(1, 0.6210423, 0.56365764, 1)
+albedo_texture = ExtResource("5_n46q3")
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[node name="LevelRoot" type="Node3D" unique_id=89546902]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=267660340]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+physics_material_override = SubResource("PhysicsMaterial_g4v7s")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=732983849]
+shape = SubResource("BoxShape3D_yf5fn")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=420449722]
+mesh = SubResource("BoxMesh_g4v7s")
+
+[node name="animal-dog2" parent="." unique_id=152945973 instance=ExtResource("2_kx6l7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+
+[node name="crate-color2" parent="." unique_id=1184241078 instance=ExtResource("3_n46q3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -3)
+
+[node name="crate2" parent="." unique_id=1467015218 instance=ExtResource("4_btoec")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=709410000]
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1724609360]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 0.5, 0)
+use_collision = true
+size = Vector3(1, 1, 20)
+material = SubResource("StandardMaterial3D_g4v7s")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="CSGCombiner3D" unique_id=812451704]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0.5, -5)
+use_collision = true
+size = Vector3(1, 1, 3)
+material = SubResource("StandardMaterial3D_g4v7s")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="CSGCombiner3D" unique_id=279988629]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.5, -7)
+use_collision = true
+size = Vector3(4, 1, 1)
+material = SubResource("StandardMaterial3D_g4v7s")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="CSGCombiner3D" unique_id=825066815]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -10.5)
+use_collision = true
+size = Vector3(20, 1, 1)
+material = SubResource("StandardMaterial3D_g4v7s")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1533131246]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 10.5)
+use_collision = true
+size = Vector3(20, 1, 1)
+material = SubResource("StandardMaterial3D_g4v7s")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1839801018]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 0.5, 0)
+use_collision = true
+size = Vector3(1, 1, 20)
+material = SubResource("StandardMaterial3D_g4v7s")
+
+[node name="BossRoot" parent="." unique_id=488099123 instance=ExtResource("6_btoec")]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, -9)
