@@ -3,6 +3,10 @@ extends Node
 
 signal switch_state(state: State)
 
+var parent : Node
+var animations: Node
+var move_component: Node
+
 func enter_state() -> void:
 	pass
 

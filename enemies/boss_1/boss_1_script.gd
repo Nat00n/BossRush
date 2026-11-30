@@ -57,8 +57,8 @@ func fist_clap(right_fist:Node3D, left_fist:Node3D) -> void:
 
 	var r_tween = create_tween().set_ease(Tween.EASE_OUT_IN)
 	r_tween.tween_property(right_fist, "global_position", Vector3(mid.x,0,mid.y), 0.5)
-	r_tween.tween_property(right_fist, "global_position", Vector3(r_pos.x/((r_pos.x+mid.x)/2),0,r_pos.y/((r_pos.y+mid.y)/2)), 0.5)
+	r_tween.tween_property(right_fist, "global_position", Vector3((r_pos.x+mid.x)/2,0,(r_pos.y+mid.y)/2),0.5)
 	
 	var l_tween = create_tween().set_ease(Tween.EASE_OUT_IN)
 	l_tween.tween_property(left_fist, "global_position", Vector3(mid.x,0,mid.y), 0.5)
-	l_tween.tween_property(left_fist, "global_position", Vector3(l_pos.x/((l_pos.x+mid.x)/2),0,l_pos.y/((l_pos.y+mid.y)/2)), 0.5)
+	l_tween.tween_property(left_fist, "global_position", Vector3((l_pos.x+mid.x)/2,0,(l_pos.y+mid.y)/2), 0.5)

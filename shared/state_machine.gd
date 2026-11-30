@@ -11,13 +11,23 @@ var active_state: State:
 var previous_state : State:
 	set(new_value):
 		previous_state = new_value
-		print("Previous Changed To ", previous_state)
+		#print("Previous Changed To ", previous_state)
 
-func _ready() -> void:
+func init(parent: Node, animations: Node, move_component) -> void:
 	for child_state: State in get_children():
+		child_state.parent = parent
+		child_state.animations = animations
+		child_state.move_component = move_component
+		
 		child_state.switch_state.connect(change_state)
 	
 	change_state(initial_state)
+
+#func _ready() -> void:
+	#for child_state: State in get_children():
+		#child_state.switch_state.connect(change_state)
+	#
+	#change_state(initial_state)
 
 func _process(delta: float) -> void:
 	if active_state:

@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://byque4w54oowj" path="res://player/player.tscn" id="1_wdj6m"]
 [ext_resource type="PackedScene" uid="uid://dk0pwi3g46lvl" path="res://levels/level_1.tscn" id="2_l8qe7"]
+[ext_resource type="Script" uid="uid://cckidr0ahjium" path="res://util/camera.gd" id="2_m1504"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_m1504"]
 
@@ -24,8 +25,10 @@ transform = Transform3D(0.7596486, 0, -0.65033376, 0, 1, 0, 0.65033376, 0, 0.759
 
 [node name="Player" parent="." unique_id=1142432707 instance=ExtResource("1_wdj6m")]
 
-[node name="Camera3D" type="Camera3D" parent="Player" unique_id=643382276]
+[node name="Camera3D" type="Camera3D" parent="." unique_id=643382276 node_paths=PackedStringArray("target")]
 transform = Transform3D(1, 0, 0, 0, 0.57357645, 0.81915206, 0, -0.81915206, 0.57357645, 0, 7, 6)
+script = ExtResource("2_m1504")
+target = NodePath("../Player")
 
 [node name="LevelRoot" parent="." unique_id=89546902 instance=ExtResource("2_l8qe7")]
 
