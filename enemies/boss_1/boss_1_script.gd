@@ -1,8 +1,9 @@
-extends Node3D
+extends CharacterBody3D
 
-@onready var left_fist_root: Node3D = $LeftFistRoot
-@onready var right_fist_root: Node3D = $RightFistRoot
-@onready var head_root: Node3D = $HeadRoot
+@onready var left_fist: Node3D = $LeftFist
+@onready var right_fist: Node3D = $RightFist
+
+@onready var head: Node3D = $Head
 
 @onready var timer: Timer = $Timer
 
@@ -24,15 +25,17 @@ func _on_timer_timeout() -> void:
 
 	var target_pos : Vector2 = Vector2(target.global_position.x,target.global_position.z)
 	count += 1
-	var fist = left_fist_root if count % 2 == 0 else right_fist_root
+	var fist = left_fist if count % 2 == 0 else right_fist
 	if count % 3 == 0:
-		fist_clap(right_fist_root, left_fist_root)
+		fist_clap(right_fist, left_fist)
 	else:
 		fist_slam(fist,target_pos)
 
 func fist_slam(fist:Node3D, target_pos:Vector2) -> void:
 	if !fist or !target_pos:
 		return
+	
+	fist.attacking = true
 	
 	var indicator_inst : Node3D = INDICATOR_SQUARE_C.instantiate()
 	self.get_tree().root.add_child(indicator_inst)
@@ -44,21 +47,31 @@ func fist_slam(fist:Node3D, target_pos:Vector2) -> void:
 	tween.tween_property(fist, "global_position", Vector3(target_pos.x,0,target_pos.y), 0.5)
 	await tween.finished
 	
+	fist.attacking = false
 	indicator_inst.queue_free()
 
-func fist_clap(right_fist:Node3D, left_fist:Node3D) -> void:
-	if !right_fist or !left_fist:
+func fist_clap(r_fist:Node3D, l_fist:Node3D) -> void:
+	if !r_fist or !l_fist:
 		return
 	
-	var r_pos : Vector2 = Vector2(right_fist.global_position.x, right_fist.global_position.z)
-	var l_pos : Vector2 = Vector2(left_fist.global_position.x, left_fist.global_position.z)
+	r_fist.attacking = true
+	l_fist.attacking = true
+	
+	var r_pos : Vector2 = Vector2(r_fist.global_position.x, r_fist.global_position.z)
+	var l_pos : Vector2 = Vector2(l_fist.global_position.x, l_fist.global_position.z)
 
 	var mid : Vector2 = (r_pos+l_pos) / 2
 
 	var r_tween = create_tween().set_ease(Tween.EASE_OUT_IN)
-	r_tween.tween_property(right_fist, "global_position", Vector3(mid.x,0,mid.y), 0.5)
-	r_tween.tween_property(right_fist, "global_position", Vector3((r_pos.x+mid.x)/2,0,(r_pos.y+mid.y)/2),0.5)
+	r_tween.tween_property(r_fist, "global_position", Vector3(mid.x,0,mid.y), 0.5)
+	r_tween.tween_property(r_fist, "global_position", Vector3((r_pos.x+mid.x)/2,0,(r_pos.y+mid.y)/2),0.5)
 	
 	var l_tween = create_tween().set_ease(Tween.EASE_OUT_IN)
-	l_tween.tween_property(left_fist, "global_position", Vector3(mid.x,0,mid.y), 0.5)
-	l_tween.tween_property(left_fist, "global_position", Vector3((l_pos.x+mid.x)/2,0,(l_pos.y+mid.y)/2), 0.5)
+	l_tween.tween_property(l_fist, "global_position", Vector3(mid.x,0,mid.y), 0.5)
+	l_tween.tween_property(l_fist, "global_position", Vector3((l_pos.x+mid.x)/2,0,(l_pos.y+mid.y)/2), 0.5)
+
+	await r_tween.finished
+	await l_tween.finished
+
+	r_fist.attacking = false
+	l_fist.attacking = false

@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://c6nvqbtfmi5g5"]
+
+[ext_resource type="Script" uid="uid://c7g7et2dabsgs" path="res://enemies/boss_1/fist.gd" id="1_k2bdb"]
+[ext_resource type="PackedScene" uid="uid://ju53hosbho8g" path="res://assets/Models/GLB format/crate.glb" id="2_f72yh"]
+[ext_resource type="Script" uid="uid://dwkabo8554oip" path="res://util/components/hitbox_component.gd" id="3_bvsfn"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+size = Vector3(0.5, 0.5, 0.5)
+
+[node name="Fist" type="Node3D" unique_id=91645446]
+script = ExtResource("1_k2bdb")
+
+[node name="Model" parent="." unique_id=1467015218 instance=ExtResource("2_f72yh")]
+
+[node name="HitboxComponent" type="Area3D" parent="." unique_id=1619744452]
+script = ExtResource("3_bvsfn")
+
+[node name="HitboxCollision" type="CollisionShape3D" parent="HitboxComponent" unique_id=1733265089]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+shape = SubResource("BoxShape3D_g4v7s")

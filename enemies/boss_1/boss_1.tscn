@@ -1,26 +1,27 @@
 [gd_scene format=3 uid="uid://dice7kvgmxce2"]
 
 [ext_resource type="Script" uid="uid://dcr8sf7e7l0e" path="res://enemies/boss_1/boss_1_script.gd" id="1_1t3w5"]
-[ext_resource type="PackedScene" uid="uid://ju53hosbho8g" path="res://assets/Models/GLB format/crate.glb" id="2_krwv8"]
+[ext_resource type="PackedScene" uid="uid://c6nvqbtfmi5g5" path="res://enemies/boss_1/fist.tscn" id="2_1t3w5"]
 [ext_resource type="PackedScene" uid="uid://be6rfkhs1gjsg" path="res://assets/Models/GLB format/figurine.glb" id="3_ddib8"]
 
-[node name="BossRoot" type="Node3D" unique_id=488099123]
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+size = Vector3(1, 1, 0.4)
+
+[node name="Boss" type="CharacterBody3D" unique_id=2135321909]
 script = ExtResource("1_1t3w5")
 
-[node name="RightFistRoot" type="Node3D" parent="." unique_id=189984251]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+[node name="Head" parent="." unique_id=1740898623 instance=ExtResource("3_ddib8")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
 
-[node name="crate2" parent="RightFistRoot" unique_id=1467015218 instance=ExtResource("2_krwv8")]
+[node name="RightFist" parent="." unique_id=727175662 instance=ExtResource("2_1t3w5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4445858, 0, 0.6604488)
 
-[node name="LeftFistRoot" type="Node3D" parent="." unique_id=1548489549]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 0)
+[node name="LeftFist" parent="." unique_id=980291364 instance=ExtResource("2_1t3w5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35815, 0, 0.49004465)
 
-[node name="crate2" parent="LeftFistRoot" unique_id=214918095 instance=ExtResource("2_krwv8")]
-
-[node name="HeadRoot" type="Node3D" parent="." unique_id=751879824]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1563302479]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-
-[node name="figurine2" parent="HeadRoot" unique_id=1740898623 instance=ExtResource("3_ddib8")]
+shape = SubResource("BoxShape3D_g4v7s")
 
 [node name="Timer" type="Timer" parent="." unique_id=982341044]
 wait_time = 2.0
